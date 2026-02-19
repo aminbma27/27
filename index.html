@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الأفكار العميقة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #e63946;
+            --text: #ffffff;
+            --panel-bg: #151515;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 8px 15px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 40px;
+        }
+
+        .library-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* تصميم العنوان القابل للضغط */
+        .article-item {
+            border-bottom: 1px solid #222;
+            margin-bottom: 10px;
+        }
+
+        .article-header {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text);
+            padding: 20px;
+            text-align: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .article-header:hover {
+            background: var(--panel-bg);
+            color: var(--accent);
+        }
+
+        .article-header::after {
+            content: '+';
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .article-item.active .article-header::after {
+            content: '-';
+        }
+
+        /* محتوى المقال المخفي */
+        .article-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+            background: var(--panel-bg);
+        }
+
+        .article-item.active .article-content {
+            max-height: 2000px;
+            transition: max-height 1s ease-in-out;
+            padding: 20px;
+        }
+
+        .article-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .text-block {
+            padding: 10px;
+            text-align: justify;
+        }
+
+        .en-content { display: none; direction: ltr; text-align: left; font-family: 'Playfair Display', serif; }
+        .ar-content { display: block; }
+
+        body.en-mode .ar-content { display: none; }
+        body.en-mode .en-content { display: block; }
+        body.en-mode .article-header { text-align: left; flex-direction: row-reverse; }
+    </style>
+</head>
+<body id="mainBody">
+
+    <button class="lang-toggle" onclick="toggleLang()">English / العربية</button>
+
+    <header>
+        <h1 class="ar-content">الأرشيف المحظور</h1>
+        <h1 class="en-content">The Forbidden Archive</h1>
+    </header>
+
+    <div class="library-container">
+
+        <div class="article-item">
+            <button class="article-header" onclick="toggleArticle(this)">
+                <span class="ar-content">الاكتئاب</span>
+                <span class="en-content">Depression</span>
+            </button>
+            <div class="article-content">
+                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?q=80&w=1000" class="article-image" alt="Depression">
+                <div class="text-block">
+                    <p class="ar-content">الاكتئاب ليس مجرد حالة من الحزن العابر، بل هو غرق صامت في محيط من اللاشعور. يمثل هذا الاضطراب خللاً في الكيمياء الحيوية للدماغ يؤدي إلى فقدان الشغف التام بالوجود. يعيش المصاب به في عزلة ذهنية تجعل من أبسط المهام اليومية جبالاً شاهقة. إنه صراع داخلي ضد الفراغ، حيث يفقد الزمن معناه وتصبح الألوان باهتة، مما يتطلب رحلة طويلة من العلاج النفسي والدوائي لاستعادة بريق الحياة.</p>
+                    <p class="en-content">Depression is not merely a passing state of sadness, but a silent drowning in an ocean of numbness. This disorder represents a biochemical imbalance in the brain leading to a total loss of passion for existence. The sufferer lives in a mental isolation where the simplest daily tasks become towering mountains. It is an internal struggle against emptiness, where time loses meaning and colors fade, requiring a long journey of therapy to regain the spark of life.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-item">
+            <button class="article-header" onclick="toggleArticle(this)">
+                <span class="ar-content">الشيوعية</span>
+                <span class="en-content">Communism</span>
+            </button>
+            <div class="article-content">
+                <img src="https://images.unsplash.com/photo-1541848756149-e3843fcbbde0?q=80&w=1000" class="article-image" alt="Communism">
+                <div class="text-block">
+                    <p class="ar-content">الشيوعية هي حلم يوتوبي يسعى لإلغاء الفوارق بين البشر عبر تحطيم مفهوم الملكية الخاصة. تعتمد هذه الأيديولوجية على فكرة أن الصراع الطبقي هو محرك التاريخ، وأن الحل يكمن في سيطرة المجتمع الجماعية على وسائل الإنتاج. رغم نبل الغايات في تحقيق العدالة، إلا أن تطبيقاتها واجهت تحديات هائلة في الموازنة بين سلطة الدولة وحرية الفرد، مما جعلها من أكثر القضايا إثارة للجدل في العصر الحديث.</p>
+                    <p class="en-content">Communism is a utopian dream seeking to abolish distinctions between humans by shattering the concept of private property. This ideology is based on the idea that class struggle is the engine of history, and the solution lies in collective control over the means of production. Despite noble goals of justice, its applications faced immense challenges in balancing state power and individual freedom, making it one of the most controversial issues in modern times.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-item">
+            <button class="article-header" onclick="toggleArticle(this)">
+                <span class="ar-content">الرأسمالية</span>
+                <span class="en-content">Capitalism</span>
+            </button>
+            <div class="article-content">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000" class="article-image" alt="Capitalism">
+                <div class="text-block">
+                    <p class="ar-content">الرأسمالية هي المحرك الاقتصادي الذي جعل العالم قرية تكنولوجية صغيرة، لكنها قائمة على المنافسة الشرسة وتراكم رأس المال. تقدس هذه الفلسفة الملكية الفردية وتعتبر أن السوق قادر على تنظيم نفسه بنفسه. بفضلها تحققت قفزات علمية مذهلة، لكنها في الوقت ذاته خلقت هوة سحيقة بين الأغنياء والفقراء، وحولت الإنسان في كثير من الأحيان إلى مستهلك يبحث عن السعادة في الممتلكات المادية فقط.</p>
+                    <p class="en-content">Capitalism is the economic engine that turned the world into a small technological village, yet it is built on fierce competition and capital accumulation. This philosophy sanctifies private property and believes the market can regulate itself. Thanks to it, incredible scientific leaps were achieved, but it simultaneously created a vast gap between the rich and poor, often turning humans into consumers seeking happiness solely in material possessions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-item">
+            <button class="article-header" onclick="toggleArticle(this)">
+                <span class="ar-content">الموت</span>
+                <span class="en-content">Death</span>
+            </button>
+            <div class="article-content">
+                <img src="https://images.unsplash.com/photo-1502481851512-e9e2529bbbf9?q=80&w=1000" class="article-image" alt="Death">
+                <div class="text-block">
+                    <p class="ar-content">الموت هو الحقيقة الوحيدة التي لا تقبل الجدل، وهو المعلم الأكبر الذي يعطي للحياة قيمتها. فلسفياً، يمثل الموت نهاية الوعي المادي وبداية المجهول المطلق. لقد كان الخوف من الفناء هو الدافع وراء بناء الحضارات، وكتابة الأشعار، وابتكار الأديان. إن إدراكنا لحتمية الرحيل هو ما يدفعنا للبحث عن معنى عميق لوجودنا ولترك أثر يتجاوز سنواتنا المعدودة على هذا الكوكب.</p>
+                    <p class="en-content">Death is the only indisputable truth, the great teacher that gives life its value. Philosophically, death represents the end of material consciousness and the beginning of the absolute unknown. The fear of extinction has been the motivation behind building civilizations and writing poetry. Our awareness of the inevitability of departure is what drives us to seek deep meaning in our existence and to leave a legacy that outlasts our numbered years on this planet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="article-item">
+            <button class="article-header" onclick="toggleArticle(this)">
+                <span class="ar-content">الإنترنت العميق</span>
+                <span class="en-content">Deep Web</span>
+            </button>
+            <div class="article-content">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc51?q=80&w=1000" class="article-image" alt="Deep Web">
+                <div class="text-block">
+                    <p class="ar-content">تحت السطح الذي نتصفحه يومياً، يمتد الإنترنت العميق كجبل جليد غارق. هو مساحة رقمية لا تصل إليها محركات البحث التقليدية، وتستخدم لحفظ البيانات الحساسة بعيداً عن الأعين. وبينما يوفر ملاذاً آمناً للمدافعين عن حقوق الإنسان في الأنظمة القمعية، فإنه يحتوي أيضاً على "الإنترنت المظلم" حيث تجارة الممنوعات. إنه الغرب المتوحش للعصر الرقمي، حيث السيادة للتشفير والخصوصية المطلقة.</p>
+                    <p class="en-content">Beneath the surface we browse daily, the Deep Web stretches like a submerged iceberg. It is a digital space unreachable by traditional search engines, used to store sensitive data away from prying eyes. While it provides a safe haven for human rights activists in oppressive regimes, it also contains the "Dark Web" where illegal trade flourishes. It is the Wild West of the digital age, where encryption and absolute privacy reign supreme.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleArticle(btn) {
+            const item = btn.parentElement;
+            // إغلاق أي مقال آخر مفتوح (اختياري)
+            document.querySelectorAll('.article-item').forEach(el => {
+                if (el !== item) el.classList.remove('active');
+            });
+            // تبديل حالة المقال الحالي
+            item.classList.toggle('active');
+        }
+
+        function toggleLang() {
+            document.body.classList.toggle('en-mode');
+            const isEn = document.body.classList.contains('en-mode');
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+        }
+    </script>
+</body>
+</html>
